@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Form Edukasi Pasien</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: #eef2f7;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 25px 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        h2,
+        h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #0056b3;
+        }
+
+        .form-edukasi {
+            margin-top: 20px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            background: #fafafa;
+            display: none;
+            transition: all 0.3s ease-in-out;
+        }
+
+        label {
+            display: block;
+            margin: 10px 0 5px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            max-width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            box-sizing: border-box;
+            transition: border 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 4px rgba(0, 123, 255, 0.3);
+            outline: none;
+        }
+
+        .checklist {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .checklist label {
+            font-weight: normal;
+            background: #f8f9fc;
+            border: 1px solid #ddd;
+            padding: 8px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .checklist input[type="checkbox"] {
+            margin-right: 8px;
+        }
+
+        .checklist label:hover {
+            background: #e9f3ff;
+        }
+
+        /* ✅ Card untuk tabel */
+        .card-tabel {
+            margin-top: 25px;
+            background: #fafafa;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 14px;
+            min-width: 800px;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid #ddd;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        tr:hover {
+            background: #f1f7ff;
+        }
+
+        /* ✅ Responsif */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            table,
+            th,
+            td {
+                font-size: 12px;
+            }
+
+            .checklist {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            h2,
+            h3 {
+                font-size: 18px;
+            }
+
+            .btn {
+                width: 100%;
+                padding: 12px;
+            }
+
+            input,
+            select,
+            textarea {
+                font-size: 13px;
+                padding: 8px;
+            }
+
+            table,
+            th,
+            td {
+                font-size: 11px;
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Edukasi Pasien</h2>
+
+        <!-- Tombol Tambah Edukasi -->
+        <button class="btn" onclick="showForm()">+ Tambah Edukasi</button>
+
+        <!-- Form Edukasi -->
+        <form class="form-edukasi" id="formEdukasi" onsubmit="event.preventDefault(); simpanData();">
+            <label>Tanggal</label>
+            <input type="date" id="tanggal">
+
+            <label>Jam</label>
+            <input type="time" id="jam">
+
+            <label>Kebutuhan Belajar/Edukasi</label>
+            <select id="kebutuhan">
+                <option value="">-- Pilih --</option>
+                <option>Perlu</option>
+                <option>Tidak Perlu</option>
+            </select>
+
+            <label>Jenis Named/Nakes</label>
+            <select id="jenisNakes">
+                <option value="">-- Pilih Jenis Named/Nakes --</option>
+                <option>Dokter</option>
+                <option>Perawat</option>
+                <option>Ahli Gizi</option>
+                <option>Apoteker</option>
+                <option>Fisioterapis</option>
+            </select>
+
+            <label>Nama Named/Nakes</label>
+            <input type="text" id="namaNakes" placeholder="Nama lengkap Named/Nakes">
+
+            <label>Topik Edukasi</label>
+            <div class="checklist" id="topikChecklist">
+                <label><input type="checkbox" value="Kondisi medis & diagnosis pasti"> Kondisi medis & diagnosis
+                    pasti</label>
+                <label><input type="checkbox" value="Rencana pelayanan & pengobatan"> Rencana pelayanan &
+                    pengobatan</label>
+                <label><input type="checkbox" value="Proses persetujuan"> Proses persetujuan</label>
+                <label><input type="checkbox" value="Hak pasien & keluarga"> Hak pasien & keluarga</label>
+                <label><input type="checkbox" value="Prosedur pemberian obat"> Prosedur pemberian obat</label>
+                <label><input type="checkbox" value="Efek samping obat"> Efek samping obat</label>
+                <label><input type="checkbox" value="Interaksi obat & makanan"> Interaksi obat & makanan</label>
+                <label><input type="checkbox" value="Program diet & nutrisi"> Program diet & nutrisi</label>
+                <label><input type="checkbox" value="Pembatasan diet makanan"> Pembatasan diet makanan</label>
+                <label><input type="checkbox" value="Manajemen nyeri"> Manajemen nyeri</label>
+                <label><input type="checkbox" value="Penggunaan alat medis"> Penggunaan alat medis</label>
+                <label><input type="checkbox" value="Program rehabilitasi medis"> Program rehabilitasi medis</label>
+                <label><input type="checkbox" value="Kebersihan tangan"> Kebersihan tangan</label>
+                <label><input type="checkbox" value="Edukasi asuhan lanjutan"> Edukasi asuhan lanjutan</label>
+                <label><input type="checkbox" value="Lainnya" id="topikLainnyaCB" onchange="toggleTopikInput()">
+                    Lainnya</label>
+            </div>
+            <input type="text" id="lainnya" placeholder="Tuliskan topik lainnya..." style="display:none;">
+
+            <label>Hambatan Belajar</label>
+            <select id="hambatan" onchange="toggleHambatanInput()">
+                <option selected>Tidak ada</option>
+                <option>Hambatan Bahasa (sebutkan)</option>
+                <option>Kognisi terbatas</option>
+                <option>Hambatan emosi</option>
+                <option>Pertimbangan budaya dalam perawatan (sebutkan)</option>
+                <option>Tidak bisa membaca</option>
+                <option>Pandangan terbatas</option>
+                <option>Pendengaran terbatas</option>
+                <option>Keterbatasan fisik</option>
+            </select>
+            <input type="text" id="hambatanText" placeholder="Tuliskan hambatan..." style="display:none;">
+
+            <label>Metode Pembelajaran</label>
+            <div class="checklist">
+                <label><input type="checkbox" value="Diskusi"> Diskusi</label>
+                <label><input type="checkbox" value="Tertulis/Makalah"> Tertulis/Makalah</label>
+                <label><input type="checkbox" value="Demonstrasi"> Demonstrasi</label>
+                <label><input type="checkbox" value="Video"> Video</label>
+                <label><input type="checkbox" value="Lain-lain" id="metodeLainnyaCB" onchange="toggleMetodeInput()">
+                    Lain-lain</label>
+            </div>
+            <input type="text" id="metodeText" placeholder="Tuliskan metode lain..." style="display:none;">
+
+            <label>Evaluasi Pembelajaran</label>
+            <div class="checklist">
+                <label><input type="checkbox" value="Pemahaman secara verbal"> Pemahaman secara verbal</label>
+                <label><input type="checkbox" value="Demonstrasi Ulang"> Demonstrasi Ulang</label>
+                <label><input type="checkbox" value="Butuh penguatan"> Butuh penguatan</label>
+            </div>
+
+            <label>Penerima Edukasi</label>
+            <div class="checklist">
+                <label><input type="checkbox" value="Pasien"> Pasien</label>
+                <label><input type="checkbox" value="Pasangan (suami/istri)"> Pasangan (suami/istri)</label>
+                <label><input type="checkbox" value="Orang tua"> Orang tua</label>
+                <label><input type="checkbox" value="Saudara Kandung"> Saudara Kandung</label>
+                <label><input type="checkbox" value="Lain-lain" id="penerimaLainnyaCB" onchange="togglePenerimaInput()">
+                    Lain-lain</label>
+            </div>
+            <input type="text" id="penerimaText" placeholder="Tuliskan penerima lain..." style="display:none;">
+
+            <label>Nama Penerima Edukasi</label>
+            <input type="text" id="namaPenerima" placeholder="Nama lengkap penerima edukasi">
+
+            <button type="submit" class="btn">💾 Simpan Data</button>
+        </form>
+
+        <!-- ✅ Tabel Riwayat Edukasi -->
+        <div class="card-tabel">
+            <h3>Riwayat Edukasi</h3>
+            <div class="table-wrapper">
+                <table id="tabelEdukasi">
+                    <thead>
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>Jam</th>
+                            <th>Kebutuhan</th>
+                            <th>Jenis Named/Nakes</th>
+                            <th>Nama Named/Nakes</th>
+                            <th>Topik</th>
+                            <th>Hambatan</th>
+                            <th>Metode</th>
+                            <th>Evaluasi</th>
+                            <th>Penerima</th>
+                            <th>Nama Penerima Edukasi</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showForm() {
+            document.getElementById("formEdukasi").style.display = "block";
+        }
+
+        function toggleTopikInput() {
+            const cb = document.getElementById("topikLainnyaCB");
+            const input = document.getElementById("lainnya");
+            input.style.display = cb.checked ? "block" : "none";
+            if (!cb.checked) input.value = "";
+        }
+
+        function toggleHambatanInput() {
+            const hambatan = document.getElementById("hambatan").value;
+            const hambatanText = document.getElementById("hambatanText");
+            if (hambatan.includes("Hambatan Bahasa") || hambatan.includes("Pertimbangan budaya")) {
+                hambatanText.style.display = "block";
+            } else {
+                hambatanText.style.display = "none";
+                hambatanText.value = "";
+            }
+        }
+
+        function toggleMetodeInput() {
+            const cb = document.getElementById("metodeLainnyaCB");
+            const input = document.getElementById("metodeText");
+            input.style.display = cb.checked ? "block" : "none";
+            if (!cb.checked) input.value = "";
+        }
+
+        function togglePenerimaInput() {
+            const cb = document.getElementById("penerimaLainnyaCB");
+            const input = document.getElementById("penerimaText");
+            input.style.display = cb.checked ? "block" : "none";
+            if (!cb.checked) input.value = "";
+        }
+
+        function simpanData() {
+            const tanggal = document.getElementById("tanggal").value;
+            const jam = document.getElementById("jam").value;
+            const kebutuhan = document.getElementById("kebutuhan").value;
+            const jenisNakes = document.getElementById("jenisNakes").value;
+            const namaNakes = document.getElementById("namaNakes").value;
+
+            // Topik
+            let topik = Array.from(document.querySelectorAll('#topikChecklist input[type="checkbox"]:checked')).map(cb => cb.value);
+            const lainnya = document.getElementById("lainnya").value;
+            if (document.getElementById("topikLainnyaCB").checked && lainnya) {
+                topik[topik.indexOf("Lainnya")] = "Lainnya: " + lainnya;
+            }
+
+            // Hambatan
+            let hambatan = document.getElementById("hambatan").value;
+            const hambatanText = document.getElementById("hambatanText").value;
+            if (hambatanText) hambatan += " - " + hambatanText;
+
+            // Metode
+            let metode = Array.from(document.querySelectorAll('input[value="Diskusi"],input[value="Tertulis/Makalah"],input[value="Demonstrasi"],input[value="Video"],#metodeLainnyaCB'))
+                .filter(cb => cb.checked).map(cb => cb.value);
+            const metodeText = document.getElementById("metodeText").value;
+            if (metode.includes("Lain-lain") && metodeText) {
+                metode[metode.indexOf("Lain-lain")] = "Lain-lain: " + metodeText;
+            }
+
+            // Evaluasi
+            const evaluasi = Array.from(document.querySelectorAll('input[value="Pemahaman secara verbal"],input[value="Demonstrasi Ulang"],input[value="Butuh penguatan"]'))
+                .filter(cb => cb.checked).map(cb => cb.value);
+
+            // Penerima
+            let penerima = Array.from(document.querySelectorAll('input[value="Pasien"],input[value="Pasangan (suami/istri)"],input[value="Orang tua"],input[value="Saudara Kandung"],#penerimaLainnyaCB'))
+                .filter(cb => cb.checked).map(cb => cb.value);
+            const penerimaText = document.getElementById("penerimaText").value;
+            if (penerima.includes("Lain-lain") && penerimaText) {
+                penerima[penerima.indexOf("Lain-lain")] = "Lain-lain: " + penerimaText;
+            }
+
+            // Nama penerima edukasi
+            const namaPenerima = document.getElementById("namaPenerima").value;
+
+            // Masukkan ke tabel
+            const table = document.getElementById("tabelEdukasi").getElementsByTagName('tbody')[0];
+            const newRow = table.insertRow();
+
+            newRow.insertCell(0).innerText = tanggal;
+            newRow.insertCell(1).innerText = jam;
+            newRow.insertCell(2).innerText = kebutuhan;
+            newRow.insertCell(3).innerText = jenisNakes;
+            newRow.insertCell(4).innerText = namaNakes;
+            newRow.insertCell(5).innerText = topik.join(", ");
+            newRow.insertCell(6).innerText = hambatan;
+            newRow.insertCell(7).innerText = metode.join(", ");
+            newRow.insertCell(8).innerText = evaluasi.join(", ");
+            newRow.insertCell(9).innerText = penerima.join(", ");
+            newRow.insertCell(10).innerText = namaPenerima;
+
+            alert("✅ Data edukasi berhasil disimpan!");
+            document.getElementById("formEdukasi").reset();
+            document.getElementById("lainnya").style.display = "none";
+            document.getElementById("hambatanText").style.display = "none";
+            document.getElementById("metodeText").style.display = "none";
+            document.getElementById("penerimaText").style.display = "none";
+        }
+    </script>
+</body>
+
+</html>
